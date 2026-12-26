@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for a/prof joshua gooley &middot; chronobiology and sleep, duke-nus</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the circadian entrainment work, and where I think I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>The adolescent circadian clock entrains to social time rather than sun time</i>, Charoenthammanon &amp; Gooley, Current Biology 35(9), 2025 &nbsp;·&nbsp; and <i>Sleep and circadian rhythms in humans</i>, Czeisler &amp; Gooley, Cold Spring Harb Symp Quant Biol 72, 2007.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">The adolescent clock entrains to social time, not sun time.<span class="sting">the whole result rests on DLMO. DLMO is a threshold crossing on a curve you sampled at intervals.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The design is lovely: compare the same adolescents across school and holiday, and let the behavioural light-dark cycle do the work. The outcome carrying the claim is dim-light melatonin onset, and DLMO is <em>not measured, it is estimated</em>, as the moment a fitted or interpolated melatonin curve crosses a threshold.</p>
+          <p>Two choices sit inside that estimate. The <em>sampling interval</em> bounds how precisely any crossing can be located, and the <em>threshold rule</em> moves the estimate systematically: a fixed 4&nbsp;pg/mL cutoff and a 2&nbsp;SD-above-baseline rule do not generally give the same time, and the gap between them depends on each person&rsquo;s amplitude.</p>
+          <p>That matters here because <em>amplitude may itself differ between school and holiday</em>. If it does, a threshold rule converts an amplitude difference into an apparent phase difference. The next tab is exactly this, with the true phase held fixed.</p>
+          <p>The fix is cheap and mostly already standard: report the result under two or three threshold rules, and show that the conclusion does not move.</p>
+          <p class="why">a threshold on a sampled curve is a free parameter living inside the outcome variable.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">The phase angle from DLMO to sleep midpoint was the same in both periods.<span class="sting">that is a null, and it is doing real work in the argument. what could you have detected?</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The claim that phase angle of entrainment was preserved across conditions is one of the paper&rsquo;s load-bearing points, and it is a <strong>null result</strong>. A non-significant difference is not evidence of equivalence; it is compatible with no effect and with effects the study could not see.</p>
+          <p>The clean tool is an equivalence test, usually two one-sided tests, against a smallest effect size of interest: a phase-angle shift of, say, 20 minutes. At n&nbsp;=&nbsp;112 the study is probably well powered for that, which would turn a soft null into a <em>positive</em> claim of equivalence.</p>
+          <p>I raise it because the conclusion deserves the stronger statistic. As written a reader has to take the null on trust; with a TOST and a confidence interval on the difference, the preserved phase angle becomes a finding rather than an absence.</p>
+          <p class="why">nulls are claims too, and they need statistics of their own.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Sleep pattern determined by actigraphy.<span class="sting">actigraphy infers sleep from the absence of movement, and it is systematically worse at scoring wake.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Actigraphy has high sensitivity for sleep and notably lower specificity for wake, so it tends to score quiet wakefulness as sleep and to <em>overestimate</em> total sleep time. That bias is well known and usually treated as a constant.</p>
+          <p>It is not obviously constant here. School nights and holiday nights differ in how much quiet-but-awake time there is likely to be, in bed and out of it. If the misclassification rate differs between the two conditions, this is <em>differential</em> misclassification, which does not simply add noise: it shifts the estimated sleep midpoint in one condition more than the other.</p>
+          <p>A PSG-validated subsample, or at least a sleep-diary cross-check reported as agreement rather than as a correlation, would bound how much of the school-holiday difference could be instrument rather than behaviour.</p>
+          <p class="why">a device accurate on average can still be biased within a condition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">Four years of trying to read something real out of a signal that was not built to carry it. A dog&rsquo;s bark. A child&rsquo;s gaze. A radio wave off a moving body. A BOLD time course.</p>
+    <p class="lead">Circadian work is the version of that problem where the thing you want is a <em>phase</em>, and phase estimation from sparse noisy samples is a signal-processing question before it is a biology one. That is the part I would be useful for.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>one true phase, three threshold rules</h2></div>
+    <p class="mine"><b>Both curves have exactly the same true onset phase.</b> They differ only in amplitude, the way a school night and a holiday night might. Watch where a fixed-concentration threshold says onset happened. <span class="eq">DLMO = t : M(t) = &theta;</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated melatonin curves showing estimated DLMO shifting with threshold rule and amplitude" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="threshold rule">
+        <button id="t-fix" aria-pressed="true">fixed 4 pg/mL</button>
+        <button id="t-rel" aria-pressed="false">2 SD above baseline</button>
+      </span>
+
+      <span class="hint" id="hint">fixed threshold: the two curves appear to have different onsets, though they do not.</span>
+    </div>
+    <p class="caveat">Simulation. Two sigmoid melatonin rises with identical onset timing and different amplitudes, sampled every 30 minutes and linearly interpolated, which is a common DLMO procedure. Illustrative of the mechanism; real amplitude differences between conditions may be smaller or absent.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>A fixed-concentration threshold <strong>confounds amplitude with phase</strong>. A lower-amplitude curve crosses any fixed level later, even when its rise began at the same moment.</p>
+    <p>A relative threshold removes most of that, which is why it is worth reporting both. Where the two rules disagree, the disagreement is itself information about amplitude.</p>
+    <p>Sampling interval sets a separate floor on precision. <strong>Hourly sampling cannot resolve a 20-minute phase shift</strong> except through the interpolation, which is an assumption rather than a measurement. The panel above holds sampling fixed so the threshold effect is visible on its own.</p>
+    <p>None of this is a reason to doubt the conclusion. It is a reason to <strong>show the conclusion surviving both rules</strong>, which costs one supplementary figure and removes the objection permanently.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>Phase and timing estimation from sparse, noisy samples, which is signal processing before it is biology. Submitted to ICASSP 2027.</div></li>
+      <li><span>02</span><div>Measurement-agreement discipline: Bland-Altman rather than correlation, misclassification treated as possibly differential, thresholds reported as sensitivity analyses.</div></li>
+      <li><span>03</span><div>Pipelines that run unattended across a cohort and that a second person can rerun, built in FSL and Luigi at UMCG Groningen.</div></li>
+      <li><span>04</span><div>Paediatric and adolescent measurement experience, starting with a webcam gaze-tracking system for attention assessment in children with autism.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the circadian entrainment work, and where I think I could contribute.","What a <b>threshold on a sampled curve</b> does to a phase estimate.","Four years of pulling states out of signals that were never built to carry them."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){
+  if(!qw) return;
+  qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qThr(); else if(qsel===1) qNull(); else qActi();
+  qx.globalAlpha=1;
+}
+function qThr(){
+  lab(qx,qw*0.04,qh*0.13,"same onset, different amplitude",col.ink,11);
+  const L=qw*0.08,R=qw*0.94,B=qh*0.80,T=qh*0.28;
+  qx.strokeStyle=col.rule; qx.lineWidth=1;
+  qx.beginPath(); qx.moveTo(L,B); qx.lineTo(R,B); qx.stroke();
+  const onset=0.38;
+  [[1.0,col.accent],[0.55,col.accent2]].forEach(([amp,c])=>{
+    qx.strokeStyle=c; qx.lineWidth=1.9; qx.beginPath();
+    for(let i=0;i<=80;i++){
+      const f=i/80, v=amp/(1+Math.exp(-(f-onset)*16));
+      const X=L+(R-L)*f, Y=B-(B-T)*v;
+      i?qx.lineTo(X,Y):qx.moveTo(X,Y);
+    }
+    qx.stroke();
+  });
+  const th=0.34;
+  qx.strokeStyle=col.ink; qx.setLineDash([4,3]); qx.lineWidth=1.2;
+  qx.beginPath(); qx.moveTo(L,B-(B-T)*th); qx.lineTo(R,B-(B-T)*th); qx.stroke(); qx.setLineDash([]);
+  [[1.0,col.accent],[0.55,col.accent2]].forEach(([amp,c])=>{
+    if(th>=amp) return;
+    const f=onset-Math.log(amp/th-1)/16;
+    const X=L+(R-L)*f;
+    qx.fillStyle=c; qx.beginPath(); qx.arc(X,B-(B-T)*th,4,0,Math.PI*2); qx.fill();
+    qx.strokeStyle=c; qx.lineWidth=1; qx.globalAlpha=(.25+.75*qm)*.5;
+    qx.beginPath(); qx.moveTo(X,B-(B-T)*th); qx.lineTo(X,B); qx.stroke();
+    qx.globalAlpha=.25+.75*qm;
+  });
+  lab(qx,L,qh*0.22,"threshold",col.ink,9.5);
+  lab(qx,qw*0.5,qh*0.93,"two different 'onsets', one true phase",col.accent2,10,"center");
+}
+function qNull(){
+  lab(qx,qw*0.04,qh*0.13,"a null, and what it could hide",col.ink,11);
+  const L=qw*0.10,R=qw*0.90,y=qh*0.52;
+  qx.strokeStyle=col.rule; qx.lineWidth=1;
+  qx.beginPath(); qx.moveTo(L,y); qx.lineTo(R,y); qx.stroke();
+  const mid=(L+R)/2;
+  qx.strokeStyle=col.ink; qx.lineWidth=1.4;
+  qx.beginPath(); qx.moveTo(mid,y-qh*0.10); qx.lineTo(mid,y+qh*0.10); qx.stroke();
+  lab(qx,mid,qh*0.30,"zero difference",col.ink,9.5,"center");
+  const w=(0.5+0.4*Math.abs(Math.sin(qT*0.8)))*(R-L)*0.42;
+  qx.strokeStyle=col.accent2; qx.lineWidth=2.4;
+  qx.beginPath(); qx.moveTo(mid-w,y); qx.lineTo(mid+w,y); qx.stroke();
+  [[-1],[1]].forEach(([s])=>{
+    qx.beginPath(); qx.moveTo(mid+s*w,y-qh*0.055); qx.lineTo(mid+s*w,y+qh*0.055); qx.stroke();
+  });
+  lab(qx,qw*0.5,qh*0.80,"confidence interval on the difference",col.accent2,10,"center");
+  lab(qx,qw*0.5,qh*0.92,"wide enough to contain effects that matter",col.muted,10,"center");
+}
+function qActi(){
+  lab(qx,qw*0.04,qh*0.13,"movement, and what it is taken to mean",col.ink,11);
+  const L=qw*0.06,R=qw*0.94,y=qh*0.58;
+  const rr=rng(7);
+  for(let i=0;i<=110;i++){
+    const x=L+(R-L)*i/110;
+    const quietWake = i>40 && i<58;
+    const asleep = i>=58;
+    const a = asleep?0.05:(quietWake?0.07:0.55);
+    const h=(a+rr()*a)*qh*0.22;
+    qx.strokeStyle = quietWake?col.accent2:col.rule;
+    qx.lineWidth = quietWake?1.8:1.1;
+    qx.beginPath(); qx.moveTo(x,y); qx.lineTo(x,y-h); qx.stroke();
+  }
+  qx.strokeStyle=col.accent; qx.lineWidth=1.5;
+  const sx=L+(R-L)*40/110;
+  qx.setLineDash([4,3]);
+  qx.beginPath(); qx.moveTo(sx,y-qh*0.26); qx.lineTo(sx,y+qh*0.06); qx.stroke();
+  qx.setLineDash([]);
+  lab(qx,sx+6,qh*0.26,"scored as sleep onset",col.accent,10);
+  lab(qx,sx+6,qh*0.90,"actually quiet wake",col.accent2,10);
+}
+
+// ---- page 2 : DLMO threshold
+const cc=document.getElementById("cap"), cx=cc.getContext("2d");
+let cw2=0,ch2=0,relth=0,coarse=0,cT=0;
+const ONSET=0.40, AMPS=[1.0,0.58];
+function capResize(){ const r=fitCanvas(cc); if(r){ cw2=r.width; ch2=r.height; } }
+function curve(amp,f){ return amp/(1+Math.exp(-(f-ONSET)*15)); }
+function estimate(amp){
+  const step = coarse? (1/14) : (1/28);
+  const th = relth ? amp*0.25 : 0.33;      // relative scales with amplitude; fixed does not
+  let prev=null;
+  for(let f=0; f<=1.0001; f+=step){
+    const v=curve(amp,f);
+    if(prev && prev.v<th && v>=th){
+      const t=(th-prev.v)/(v-prev.v);
+      return prev.f + t*(f-prev.f);
+    }
+    prev={f:f,v:v};
+  }
+  return null;
+}
+function capFrame(){
+  if(!cw2) return;
+  cT+=dt;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.08,R=cw2*0.66,B=ch2*0.78,T=ch2*0.16;
+  cx.strokeStyle=col.rule; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(L,B); cx.lineTo(R,B); cx.moveTo(L,T); cx.lineTo(L,B); cx.stroke();
+  const cols=[col.accent,col.accent2], names=["holiday night","school night"];
+  const step = coarse? (1/14) : (1/28);
+  AMPS.forEach((amp,k)=>{
+    cx.strokeStyle=cols[k]; cx.lineWidth=1.9; cx.beginPath();
+    for(let i=0;i<=120;i++){
+      const f=i/120, X=L+(R-L)*f, Y=B-(B-T)*curve(amp,f)*0.82;
+      i?cx.lineTo(X,Y):cx.moveTo(X,Y);
+    }
+    cx.stroke();
+    cx.fillStyle=cols[k];
+    for(let f=0; f<=1.0001; f+=step){
+      const X=L+(R-L)*f, Y=B-(B-T)*curve(amp,f)*0.82;
+      cx.globalAlpha=.55; cx.beginPath(); cx.arc(X,Y,2.2,0,Math.PI*2); cx.fill(); cx.globalAlpha=1;
+    }
+    const th = relth ? amp*0.25 : 0.33;
+    cx.strokeStyle=cols[k]; cx.setLineDash([3,3]); cx.lineWidth=1; cx.globalAlpha=.6;
+    cx.beginPath(); cx.moveTo(L,B-(B-T)*th*0.82); cx.lineTo(R,B-(B-T)*th*0.82); cx.stroke();
+    cx.setLineDash([]); cx.globalAlpha=1;
+    const e=estimate(amp);
+    if(e!==null){
+      const X=L+(R-L)*e;
+      cx.strokeStyle=cols[k]; cx.lineWidth=2;
+      cx.beginPath(); cx.moveTo(X,B); cx.lineTo(X,B+12); cx.stroke();
+      cx.fillStyle=cols[k];
+      cx.beginPath(); cx.arc(X,B-(B-T)*th*0.82,4.2,0,Math.PI*2); cx.fill();
+    }
+  });
+  const tx=L+(R-L)*ONSET;
+  cx.strokeStyle=col.ink; cx.setLineDash([2,4]); cx.lineWidth=1.3;
+  cx.beginPath(); cx.moveTo(tx,T); cx.lineTo(tx,B); cx.stroke(); cx.setLineDash([]);
+  lab(cx,tx+5,T+10,"true onset, both curves",col.ink,9.5);
+  lab(cx,L,ch2*0.09,"melatonin concentration",col.ink,10.5);
+  lab(cx,(L+R)/2,ch2*0.92,"clock time",col.muted,10,"center");
+  const e0=estimate(AMPS[0]), e1=estimate(AMPS[1]);
+  const gapMin = (e0!==null&&e1!==null) ? Math.abs(e1-e0)*480 : 0;
+  const rx=cw2*0.70;
+  lab(cx,rx,T+2,"apparent phase difference",col.muted,10);
+  cx.save();
+  cx.font="600 "+Math.round(Math.min(cw2*0.070,30))+"px "+MONO;
+  cx.fillStyle = gapMin>12?col.accent2:col.accent; cx.textBaseline="middle";
+  cx.fillText(gapMin.toFixed(0)+" min", rx, T+34);
+  cx.restore();
+  lab(cx,rx,T+62,"true difference: 0 min",col.ink,10.5);
+  lab(cx,rx,T+80,names[0],cols[0],10);
+  lab(cx,rx,T+96,names[1],cols[1],10);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("t-fix",!relth); press("t-rel",!!relth);
+  const e0=estimate(AMPS[0]), e1=estimate(AMPS[1]);
+  const gap=(e0!==null&&e1!==null)?Math.abs(e1-e0)*480:0;
+  document.getElementById("hint").textContent =
+    (relth?"relative threshold":"fixed threshold")+": "+
+    gap.toFixed(0)+" min of apparent phase difference, from none.";
+}
+document.getElementById("t-fix").onclick=()=>{relth=0;upd();};
+document.getElementById("t-rel").onclick=()=>{relth=1;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
